@@ -123,10 +123,15 @@ class Mano:
 
         El dedo no puede estar recogido dentro del puño: si no, al señalar
         con el índice el pulgar apoyado sobre el corazón contaría como pinza.
+
+        Además, el dedo tiene que ser el más cercano al pulgar: el índice y el
+        corazón están muy juntos y si no, al tocar uno contarían los dos.
         """
         p = self.puntos_norm
         recogido = _distancia(p[dedo], p[MUNECA]) < _distancia(p[dedo - 3], p[MUNECA])
-        return not recogido and self.distancia(PULGAR, dedo) < umbral
+        distancia = self.distancia(PULGAR, dedo)
+        mas_cercano = all(distancia <= self.distancia(PULGAR, otro) for otro in YEMAS[1:])
+        return not recogido and mas_cercano and distancia < umbral
 
     def gesto(self) -> str:
         """Nombre sencillo del gesto que se está haciendo."""

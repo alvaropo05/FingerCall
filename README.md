@@ -5,7 +5,7 @@ Controla el ordenador y juega con las manos usando la webcam y Python.
 ## Estado
 
 - [x] **Paso 1:** detección de la mano (`fingercall/hand_tracker.py`) y una demo.
-- [ ] **Paso 2:** controlar el ratón con gestos.
+- [x] **Paso 2:** controlar el ratón con gestos (`raton_gestos.py`).
 - [ ] **Paso 3:** juego de cortar fruta.
 - [ ] **Paso 4:** menú para elegir modo y juegos.
 
@@ -33,6 +33,38 @@ con el pulgar. Sal con **Q** o **ESC**.
 
 Gestos que reconoce: `puño`, `mano abierta`, `índice`, `dos dedos`,
 `pulgar arriba`, `pinza` (pulgar + índice) y `pinza corazón` (pulgar + corazón).
+
+## Controlar el ratón con la mano
+
+```powershell
+python raton_gestos.py
+```
+
+| Gesto | Qué hace |
+|---|---|
+| Mover la mano | Mueve el cursor |
+| Pinza pulgar + índice | Clic izquierdo. Mantenla para arrastrar; dos pinzas rápidas = doble clic |
+| Pinza pulgar + corazón | Clic derecho |
+| Índice y corazón levantados | Scroll: sube o baja la mano desde donde empezaste, como un joystick |
+| Puño | El cursor se queda quieto |
+
+Con la ventanita de la cámara seleccionada: **P** pausa o reanuda el control y
+**Q** o **ESC** cierra el programa.
+
+Consejos:
+- El rectángulo blanco de la ventana es "toda tu pantalla": no hace falta
+  llevar la mano hasta el borde de la cámara.
+- El cursor sigue el nudillo del índice, no la punta, para que no se mueva
+  al hacer la pinza.
+- Si va muy lento, muy rápido o tiembla, cambia los valores de la clase
+  `Ajustes` en `fingercall/raton.py` (están todos explicados).
+
+## Pruebas
+
+```powershell
+pip install pytest
+python -m pytest tests
+```
 
 ## Usar el detector en tu propio código
 
