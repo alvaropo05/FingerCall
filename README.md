@@ -6,6 +6,7 @@ Controla el ordenador y juega con las manos usando la webcam y Python.
 
 - [x] **Paso 1:** detección de la mano (`fingercall/hand_tracker.py`) y una demo.
 - [x] **Paso 2:** controlar el ratón con gestos (`raton_gestos.py`).
+- [x] **Minijuego:** hilos musicales (`hilos_musicales.py`).
 - [ ] **Paso 3:** juego de cortar fruta.
 - [ ] **Paso 4:** menú para elegir modo y juegos.
 
@@ -58,6 +59,27 @@ Consejos:
   al hacer la pinza.
 - Si va muy lento, muy rápido o tiembla, cambia los valores de la clase
   `Ajustes` en `fingercall/raton.py` (están todos explicados).
+
+## Hilos musicales
+
+```powershell
+python hilos_musicales.py
+```
+
+Tiende hilos en el aire con la mano y tócalos como un arpa.
+
+| Gesto | Qué hace |
+|---|---|
+| Pinza pulgar + índice, arrastrar y soltar | Crea un hilo entre los dos puntos |
+| Pasar la punta del índice a través de un hilo | Lo toca (más rápido = más fuerte) |
+| Pinza pulgar + corazón encima de un hilo | Lo borra |
+
+Cuanto más largo es el hilo, más grave suena. Las notas son de la escala
+pentatónica, así que cualquier combinación suena bien. Puedes usar las dos manos.
+Teclas: **Z** deshace el último hilo, **C** los borra todos, **Q** o **ESC** sale.
+
+Para tocar con todos los dedos (rasguear), cambia `dedos_que_tocan` en la clase
+`Ajustes` de `fingercall/hilos.py` a `(8, 12, 16, 20)`.
 
 ## Pruebas
 
